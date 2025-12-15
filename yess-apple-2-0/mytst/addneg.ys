@@ -1,0 +1,92 @@
+        .pos 0
+#initialize %rax to 0
+#initialize another register to the address of the first number
+        imrmovq (result), %rax
+        imrmovq nums, %rcx
+        nop
+        nop
+#For each number:  
+#Get the number out of memory.
+#Cause the condition codes to be modified based upon value of the number.
+#Add the number to %rax if it is negative.
+#
+#You'll have the same basic code for each of the six numbers since
+#we don't have any loops.
+        imrmovq (%rcx), %rdx
+        nop
+        nop
+        nop
+        addq %rax, %rdx
+        nop
+        nop
+        cmovl first
+        addq num8, %rcx
+        imrmovq (%rcx), %rdx
+        nop 
+        nop
+        nop
+        addq %rax, %rdx
+        nop
+        nop
+        cmovl second
+        addq num8, %rcx
+        imrmovq (%rcx), %rdx
+        nop
+        nop
+        nop
+        addq %rax, %rdx
+        nop
+        nop
+        cmovl third
+        addq num8, %rcx
+        imrmovq (%rcx), %rdx
+        nop 
+        nop
+        nop
+        addq %rax, %rdx
+        nop
+        nop
+        cmovl fourth
+        addq num8, %rcx
+        imrmovq (%rcx), %rdx
+        nop 
+        nop
+        nop
+        addq %rax, %rdx
+        nop
+        nop
+        cmovl fifth
+        addq num8, %rcx
+        imrmovq (%rcx), %rdx
+        nop 
+        nop
+        nop
+        addq %rax, %rdx
+        nop
+        nop
+first:  addq %rcx, %rax
+        ret
+second:  addq %rcx, %rax
+        ret
+third:  addq %rcx, %rax
+        ret
+fourth:  addq %rcx, %rax
+        ret
+fifth:  addq %rcx, %rax
+        ret
+sixth:  addq %rcx, %rax
+        ret
+#finally store %rax in memory location result
+       irmovq result, %rsi 
+       rmmovq %rax, (%rsi)
+#
+        halt
+        .align 8
+result: .quad 0     #should be -30 = 0xffffffffffffffe2 at end
+nums:   .quad 11
+        .quad -23
+        .quad 0
+        .quad 15
+        .quad -3
+        .quad -4
+num8:   .quad 8
